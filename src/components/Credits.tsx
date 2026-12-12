@@ -1,46 +1,103 @@
+import { creditRoles, footerNote } from '../data/credits'
 import { profile } from '../data/profile'
 import { FocusZone } from '../nav/FocusZone'
 
-/** End screen. Phase 3 adds the credits-roll typography. */
-export function Credits() {
-  const links = [
-    { label: 'Email', href: `mailto:${profile.email}`, detail: profile.email },
-    { label: 'GitHub', href: profile.github, detail: 'Arpit-Yadav-Dev' },
-    { label: 'LinkedIn', href: profile.linkedin, detail: 'in/arpityadav-74574826a' },
-    { label: 'Resume', href: profile.resumeUrl, detail: 'PDF', download: true },
-  ]
+interface EndCard {
+  label: string
+  detail: string
+  glyph: string
+  href: string
+  download?: boolean
+  external?: boolean
+}
 
+const endCards: EndCard[] = [
+  { label: 'Email', detail: profile.email, glyph: '@', href: `mailto:${profile.email}` },
+  {
+    label: 'GitHub',
+    detail: profile.github.replace(/^https:\/\//, ''),
+    glyph: '{ }',
+    href: profile.github,
+    external: true,
+  },
+  {
+    label: 'LinkedIn',
+    detail: profile.linkedin.replace(/^https:\/\/www\./, ''),
+    glyph: 'in',
+    href: profile.linkedin,
+    external: true,
+  },
+  { label: 'Resume', detail: 'Download PDF', glyph: '↓', href: profile.resumeUrl, download: true },
+]
+
+/** End screen: a credit roll, then the ways to get in touch. */
+export function Credits() {
   return (
     <footer
       id="credits"
       aria-labelledby="credits-title"
-      className="scroll-mt-topbar px-gutter py-20 text-center"
+      className="scroll-mt-topbar border-t border-line/60 px-gutter pt-20 pb-28 text-center"
     >
-      <h2 id="credits-title" className="font-mono text-xs tracking-[0.3em] text-fg-muted uppercase">
+      <h2 id="credits-title" className="font-mono text-xs tracking-[0.4em] text-fg-muted uppercase">
         Credits
       </h2>
-      <p className="mt-4 font-display text-4xl font-bold uppercase">
-        Written, engineered and debugged by {profile.name}
+
+      <dl className="mx-auto mt-10 grid max-w-3xl gap-y-3 text-sm sm:text-base">
+        {creditRoles.map((role) => (
+          <div key={role} className="grid grid-cols-2 items-baseline gap-4">
+            <dt className="text-right text-fg-muted">{role}</dt>
+            <dd className="text-left font-medium before:mr-4 before:text-fg-muted before:content-['·']">
+              {profile.name}
+            </dd>
+          </div>
+        ))}
+      </dl>
+
+      <p className="mt-16 font-mono text-xs tracking-[0.3em] text-fg-muted uppercase">
+        Written, engineered &amp; debugged by
       </p>
-      <FocusZone className="mt-10 flex flex-wrap justify-center gap-3">
-        {links.map((link) => (
+      <p className="mt-3 font-display text-[clamp(3rem,10vw,8rem)] leading-[0.85] font-extrabold uppercase">
+        {profile.name}
+      </p>
+      <p className="mt-4 text-fg-muted">
+        {profile.title} · {profile.location}
+      </p>
+
+      <FocusZone
+        kind="grid"
+        label="Contact"
+        className="mx-auto mt-12 grid max-w-3xl grid-cols-1 gap-3 text-left sm:grid-cols-2"
+      >
+        {endCards.map((card) => (
           <a
-            key={link.label}
-            href={link.href}
+            key={card.label}
+            href={card.href}
             data-nav-item
-            {...(link.download
-              ? { download: true }
-              : link.href.startsWith('http')
-                ? { target: '_blank', rel: 'noopener noreferrer' }
-                : {})}
-            className="tv-card rounded-md border border-line bg-surface px-5 py-3 text-left"
+            {...(card.download && { download: true })}
+            {...(card.external && { target: '_blank', rel: 'noopener noreferrer' })}
+            className="tv-card group flex items-center gap-4 rounded-lg border border-line bg-surface p-4"
           >
-            <span className="block font-semibold">{link.label}</span>
-            <span className="block font-mono text-xs text-fg-muted">{link.detail}</span>
+            <span
+              aria-hidden="true"
+              className="grid size-11 shrink-0 place-items-center rounded-md bg-surface-2 font-mono text-sm text-accent transition-colors group-hover:bg-accent group-hover:text-accent-ink group-focus:bg-accent group-focus:text-accent-ink"
+            >
+              {card.glyph}
+            </span>
+            <span className="min-w-0">
+              <span className="block font-semibold">
+                {card.label}
+                {card.external && <span className="sr-only"> (opens in a new tab)</span>}
+              </span>
+              <span className="block truncate font-mono text-xs text-fg-muted">{card.detail}</span>
+            </span>
           </a>
         ))}
       </FocusZone>
-      <p className="mt-16 font-mono text-xs tracking-[0.3em] text-fg-muted">— END OF BROADCAST —</p>
+
+      <p className="mt-20 font-mono text-xs tracking-[0.4em] text-fg-muted">— END OF BROADCAST —</p>
+      <p className="mt-4 text-xs text-fg-muted">
+        {footerNote} · © {new Date().getFullYear()} {profile.name}
+      </p>
     </footer>
   )
 }
