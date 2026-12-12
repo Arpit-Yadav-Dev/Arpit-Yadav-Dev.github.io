@@ -1,3 +1,4 @@
+import { lazy, Suspense } from 'react'
 import { BootScreen } from './components/BootScreen'
 import { Credits } from './components/Credits'
 import { Hero } from './components/Hero'
@@ -10,10 +11,15 @@ import { TopBar } from './components/TopBar'
 import { platforms } from './data/platforms'
 import { projects } from './data/projects'
 import { stack } from './data/stack'
+import { useEpisodeRoute } from './hooks/useEpisodeRoute'
 import { RemoteHint } from './nav/RemoteHint'
 import { SpatialNavigation } from './nav/SpatialNavigation'
 
+const EpisodeLayer = lazy(() => import('./components/EpisodeLayer'))
+
 export default function App() {
+  const episode = useEpisodeRoute()
+
   return (
     <>
       <a
@@ -43,6 +49,11 @@ export default function App() {
         <Seasons />
       </main>
       <Credits />
+      {episode.everOpened && (
+        <Suspense fallback={null}>
+          <EpisodeLayer slug={episode.slug} onClose={episode.close} onNavigate={episode.goTo} />
+        </Suspense>
+      )}
       <SpatialNavigation />
       <RemoteHint />
       <BootScreen />

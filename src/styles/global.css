@@ -55,6 +55,11 @@
     outline: none;
   }
 
+  /* Breathing room when the D-pad scrolls an item into view inside a dialog. */
+  [data-nav-layer] [data-nav-item] {
+    scroll-margin: 2rem;
+  }
+
   /* Pointer users never see a ring or outline after clicking. */
   html[data-input='pointer'] [data-nav-item]:focus:not(:focus-visible) {
     outline: none;

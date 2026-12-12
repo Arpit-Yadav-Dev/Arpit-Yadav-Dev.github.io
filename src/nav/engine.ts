@@ -103,20 +103,35 @@ function moveWithinZone(zone: HTMLElement, current: HTMLElement, dir: Direction)
   return items[index + (isForward(dir) ? 1 : -1)] ?? null
 }
 
+/** Zones whose near edges are within this many px count as the same "row" of the layout. */
+const SAME_ROW = 64
+
+/**
+ * The next zone in a direction: first the nearest row of zones (so ↓ always reaches the
+ * next thing below, like TV rails), then whichever zone in that row lines up best.
+ */
 function findZoneInDirection(currentZone: HTMLElement, current: HTMLElement, dir: Direction) {
   const fromZone = docRect(currentZone)
   const fromItem = docRect(current)
-  let best: HTMLElement | null = null
-  let bestScore = Infinity
-  for (const zone of getZones()) {
-    if (zone === currentZone || zone.contains(currentZone) || currentZone.contains(zone)) continue
-    const to = docRect(zone)
-    if (!isBeyond(fromZone, to, dir)) continue
-    // Distance between zones, plus how far the focused item is from lining up with the zone.
-    const s = primaryGap(fromZone, to, dir) + crossDistance(fromItem, to, dir) * 2
-    if (s < bestScore) [best, bestScore] = [zone, s]
-  }
-  return best
+  const candidates = getZones()
+    .filter(
+      (zone) => zone !== currentZone && !zone.contains(currentZone) && !currentZone.contains(zone),
+    )
+    .map((zone) => ({ zone, rect: docRect(zone) }))
+    .filter(({ rect }) => isBeyond(fromZone, rect, dir))
+    .map(({ zone, rect }) => ({
+      zone,
+      gap: primaryGap(fromZone, rect, dir),
+      cross: crossDistance(fromItem, rect, dir),
+    }))
+  if (!candidates.length) return null
+
+  const nearest = Math.min(...candidates.map((c) => c.gap))
+  return candidates
+    .filter((c) => c.gap <= nearest + SAME_ROW)
+    .reduce((best, c) =>
+      c.cross < best.cross || (c.cross === best.cross && c.gap < best.gap) ? c : best,
+    ).zone
 }
 
 /**
@@ -168,6 +183,12 @@ function reveal(item: HTMLElement, zone: HTMLElement) {
 
   if (zone.closest(FIXED)) return
 
+  // Inside a modal layer the layer itself scrolls, so let the browser do the minimum.
+  if (item.closest(LAYER)) {
+    item.scrollIntoView({ block: 'nearest', inline: 'nearest', behavior })
+    return
+  }
+
   const bar = topBarHeight()
   const view = window.innerHeight
   const zoneBox = zone.getBoundingClientRect()
@@ -196,7 +217,8 @@ function reveal(item: HTMLElement, zone: HTMLElement) {
   }
 }
 
-function focusItem(item: HTMLElement) {
+/** Focus an item and scroll it into view the D-pad way (rail first, then page). */
+export function focusAndReveal(item: HTMLElement) {
   item.focus({ preventScroll: true })
   const zone = item.closest<HTMLElement>(ZONE)
   if (zone) reveal(item, zone)
@@ -213,7 +235,7 @@ function focusEntry(): boolean {
   })
   const zone = onScreen ?? zones[0]
   if (!zone) return false
-  focusItem(entryItem(zone, null, 'down'))
+  focusAndReveal(entryItem(zone, null, 'down'))
   return true
 }
 
@@ -232,11 +254,11 @@ export function move(dir: Direction): boolean {
 
   const inside = moveWithinZone(zone, current, dir)
   if (inside) {
-    focusItem(inside)
+    focusAndReveal(inside)
     return true
   }
 
   const nextZone = findZoneInDirection(zone, current, dir)
-  if (nextZone) focusItem(entryItem(nextZone, current, dir))
+  if (nextZone) focusAndReveal(entryItem(nextZone, current, dir))
   return true
 }
