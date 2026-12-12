@@ -80,6 +80,7 @@
 
   /* Cards lift when focused (keyboard) or hovered (mouse). */
   .tv-card {
+    position: relative;
     transition:
       transform 220ms var(--ease-tv),
       background-color 220ms var(--ease-tv);
@@ -91,6 +92,28 @@
   }
   html[data-input='keyboard'] .tv-card:focus {
     transform: scale(1.06);
+  }
+  .tv-card:focus,
+  .tv-card:hover {
+    z-index: 1;
+  }
+
+  /* Rail paging arrows: only for a hovering mouse, never on touch or in keyboard mode. */
+  .rail-arrow {
+    display: none;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    html[data-input='pointer'] .rail-arrow {
+      display: flex;
+      opacity: 0;
+      transition: opacity 180ms linear;
+    }
+    html[data-input='pointer'] .rail-wrap:hover .rail-arrow:not(:disabled) {
+      opacity: 1;
+    }
+    .rail-arrow:disabled {
+      pointer-events: none;
+    }
   }
 
   /* Horizontal rails: native scroll, hidden scrollbar, swipe-snap on touch. */
