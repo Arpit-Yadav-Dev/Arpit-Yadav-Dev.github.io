@@ -382,6 +382,136 @@
   }
 }
 
+/* ── Ambient backdrop + film grain (components/AmbientBackdrop) ── */
+@property --ambient {
+  syntax: '<color>';
+  inherits: false;
+  initial-value: #ffa51f;
+}
+
+@layer components {
+  /* Page tint that follows the focused or hovered title, like a streaming app's backdrop. */
+  .ambient {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background:
+      radial-gradient(
+        ellipse 70% 55% at 85% 0%,
+        color-mix(in srgb, var(--ambient) 11%, transparent),
+        transparent 70%
+      ),
+      radial-gradient(
+        ellipse 60% 50% at 0% 100%,
+        color-mix(in srgb, var(--ambient) 7%, transparent),
+        transparent 70%
+      );
+    transition: --ambient 1.2s var(--ease-tv);
+  }
+
+  /* Very light static film grain over everything (below the focus ring). */
+  .grain {
+    position: fixed;
+    inset: 0;
+    z-index: 55;
+    pointer-events: none;
+    opacity: 0.045;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 1 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+}
+
+/* ── Tech stack signal chain (components/StackChain) ──────────── */
+@layer components {
+  .chain-node {
+    --chain-step: 0.7s;
+    --chain-cycle: 7s;
+  }
+
+  .chain-dot {
+    position: absolute;
+    top: 0.3rem;
+    left: 0;
+    width: 0.875rem;
+    height: 0.875rem;
+    border-radius: 9999px;
+    border: 2px solid var(--color-accent);
+    background: var(--color-bg);
+    animation: chain-node var(--chain-cycle) linear infinite;
+    animation-delay: calc(var(--i) * var(--chain-step));
+  }
+
+  /* The line to the next node: down on narrow screens, right on wide ones. */
+  .chain-seg {
+    position: absolute;
+    top: 1.45rem;
+    bottom: 0.1rem;
+    left: 0.375rem;
+    width: 2px;
+    overflow: hidden;
+    background: var(--color-line);
+  }
+  .chain-seg::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to bottom, transparent, var(--color-accent) 80%, #fff3d6);
+    transform: translateY(-100%);
+    animation: chain-pulse-y var(--chain-cycle) linear infinite;
+    animation-delay: calc(var(--i) * var(--chain-step));
+  }
+
+  @media (width >= 64rem) {
+    .chain-dot {
+      top: 0;
+    }
+    .chain-seg {
+      top: 0.375rem;
+      bottom: auto;
+      left: 1.15rem;
+      right: 0.25rem;
+      width: auto;
+      height: 2px;
+    }
+    .chain-seg::after {
+      background: linear-gradient(to right, transparent, var(--color-accent) 80%, #fff3d6);
+      transform: translateX(-100%);
+      animation-name: chain-pulse-x;
+    }
+  }
+}
+
+@keyframes chain-pulse-x {
+  0% {
+    transform: translateX(-100%);
+  }
+  10%,
+  100% {
+    transform: translateX(100%);
+  }
+}
+@keyframes chain-pulse-y {
+  0% {
+    transform: translateY(-100%);
+  }
+  10%,
+  100% {
+    transform: translateY(100%);
+  }
+}
+@keyframes chain-node {
+  0%,
+  12%,
+  100% {
+    background: var(--color-bg);
+    box-shadow: none;
+  }
+  2% {
+    background: var(--color-accent);
+    box-shadow: 0 0 18px 2px rgb(255 165 31 / 0.55);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
@@ -389,5 +519,19 @@
     transition-duration: 0.01ms !important;
     animation-duration: 0.01ms !important;
     scroll-behavior: auto !important;
+  }
+  /* Looping signal animations would flicker at 0.01ms: show the chain lit and still instead. */
+  .chain-dot,
+  .chain-seg::after {
+    animation: none !important;
+  }
+  .chain-dot {
+    background: var(--color-accent);
+  }
+  .chain-seg {
+    background: rgb(255 165 31 / 0.5);
+  }
+  .ambient {
+    transition: none;
   }
 }

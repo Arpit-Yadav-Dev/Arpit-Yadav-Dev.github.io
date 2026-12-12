@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { profile } from '../data/profile'
 import { seasons } from '../data/seasons'
 import { episodeCode, pad2, seasonCode } from '../lib/format'
+import { seasonTints } from '../lib/tints'
 import { FocusZone } from '../nav/FocusZone'
 
 const isCurrent = (period: string) => period.endsWith('Present')
@@ -27,7 +28,7 @@ export function Seasons() {
         >
           Seasons
         </h2>
-        <span className="font-mono text-xs text-fg-muted">Experience · newest first</span>
+        <span className="text-sm text-fg-muted">Experience, newest first</span>
       </div>
 
       <div className="mt-6 grid gap-4 md:grid-cols-[minmax(15rem,22rem)_1fr] md:gap-6">
@@ -37,7 +38,7 @@ export function Seasons() {
           label="Seasons"
           className="rail -mx-gutter flex scroll-px-gutter gap-2 overflow-x-auto px-gutter py-2 md:mx-0 md:flex-col md:overflow-visible md:px-0"
         >
-          {seasons.map((season) => {
+          {seasons.map((season, i) => {
             const selected = season.number === active.number
             return (
               <button
@@ -48,6 +49,7 @@ export function Seasons() {
                 aria-selected={selected}
                 aria-controls="season-panel"
                 data-nav-item
+                data-tint={seasonTints[i % seasonTints.length]}
                 onFocus={() => setActiveNumber(season.number)}
                 onClick={() => setActiveNumber(season.number)}
                 className={`tv-card shrink-0 rounded-md border-l-4 px-4 py-3 text-left md:py-4 ${
@@ -60,9 +62,7 @@ export function Seasons() {
                   Season {season.number}
                 </span>
                 <span className="mt-1 block text-sm font-medium">{season.company}</span>
-                <span className="mt-1 hidden font-mono text-[11px] text-fg-muted md:block">
-                  {season.period}
-                </span>
+                <span className="mt-1 hidden text-xs text-fg-muted md:block">{season.period}</span>
               </button>
             )
           })}
@@ -98,7 +98,7 @@ export function Seasons() {
               {active.company}
               {active.location && <span className="text-fg-muted"> · {active.location}</span>}
             </p>
-            <p className="mt-1 font-mono text-sm text-fg-muted">
+            <p className="mt-1 text-sm text-fg-muted">
               {active.period}
               {active.note && <span> · {active.note}</span>}
             </p>
@@ -120,7 +120,9 @@ export function Seasons() {
       </div>
 
       <p className="mt-6 flex flex-wrap items-baseline gap-x-3 gap-y-1 rounded-lg border border-dashed border-line px-5 py-4 text-sm">
-        <span className="font-mono text-xs tracking-[0.2em] text-accent uppercase">Special</span>
+        <span className="font-display text-base font-bold tracking-wide text-accent uppercase">
+          Special
+        </span>
         <span className="text-fg">{profile.education.degree}</span>
         <span className="text-fg-muted">
           {profile.education.school} · {profile.education.years}

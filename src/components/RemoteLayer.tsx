@@ -50,11 +50,7 @@ export default function RemoteLayer({ open, onClose }: RemoteLayerProps) {
           >
             <div className="flex items-start justify-between gap-6">
               <div>
-                <p className="font-mono text-xs tracking-[0.2em] text-accent uppercase">Controls</p>
-                <h2
-                  id="remote-title"
-                  className="mt-1 font-display text-4xl font-extrabold uppercase"
-                >
+                <h2 id="remote-title" className="font-display text-4xl font-extrabold uppercase">
                   The remote
                 </h2>
                 <p className="mt-2 text-sm text-fg-muted">

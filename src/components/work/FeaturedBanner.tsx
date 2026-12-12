@@ -1,6 +1,7 @@
 import type { Project } from '../../data/projects'
 import { episodeCode } from '../../lib/format'
 import { FocusZone } from '../../nav/FocusZone'
+import { artTint } from '../../lib/tints'
 import { ProjectArt } from '../art/ProjectArt'
 
 /** Full-width "featured episode" banner for the lead project. */
@@ -10,6 +11,7 @@ export function FeaturedBanner({ project, index }: { project: Project; index: nu
   return (
     <article
       aria-labelledby={titleId}
+      data-tint={artTint[project.art]}
       className="relative isolate mx-gutter overflow-hidden rounded-xl border border-line bg-surface lg:min-h-[30rem]"
     >
       <div className="relative aspect-video lg:absolute lg:inset-y-0 lg:right-0 lg:aspect-auto lg:w-[62%]">

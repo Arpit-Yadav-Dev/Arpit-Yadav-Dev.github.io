@@ -23,15 +23,15 @@ npm run format     # Prettier
 
 All text lives in `src/data/`. Edit these files; you should not need to touch any components.
 
-| File           | What it controls                                                                                            |
-| -------------- | ----------------------------------------------------------------------------------------------------------- |
-| `profile.ts`   | Name, title, location, email, GitHub, LinkedIn, the hero meta row, About text, education, optional headshot |
-| `projects.ts`  | Featured work cards and each episode page (synopsis, episodes, cast, behind the scenes)                     |
-| `seasons.ts`   | Experience, newest first                                                                                    |
-| `stack.ts`     | Tech stack groups                                                                                           |
-| `platforms.ts` | "Platforms I've shipped on" cards                                                                           |
-| `credits.ts`   | The credit roll at the end of the page and the footer note                                                  |
-| `site.ts`      | Site URL, top-bar sections, remote controls list, and the search / link-preview text (`seo`)                |
+| File           | What it controls                                                                                                                                   |
+| -------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `profile.ts`   | Name, title, location, email, GitHub, LinkedIn, the hero meta row and one-line tagline, About text (search previews), education, optional headshot |
+| `projects.ts`  | Featured work cards and each episode page (synopsis, episodes, cast, behind the scenes)                                                            |
+| `seasons.ts`   | Experience, newest first                                                                                                                           |
+| `stack.ts`     | Tech stack signal chain: each stage and the tools under it                                                                                         |
+| `platforms.ts` | Devices in the hero player (TV / Desktop / Web) and their platforms                                                                                |
+| `credits.ts`   | The credit roll at the end of the page and the footer note                                                                                         |
+| `site.ts`      | Site URL, top-bar sections, remote controls list, and the search / link-preview text (`seo`)                                                       |
 
 Notes:
 

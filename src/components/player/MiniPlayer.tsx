@@ -5,6 +5,7 @@ import { pad2 } from '../../lib/format'
 import { FocusZone } from '../../nav/FocusZone'
 import { DeviceArt } from '../art/DeviceArt'
 import { PlayerScreen } from './PlayerScreen'
+import { deviceTint } from '../../lib/tints'
 
 /**
  * Hero mini-player. The device switcher morphs the frame (TV / laptop / browser window)
@@ -71,6 +72,7 @@ export function MiniPlayer() {
                 aria-selected={selected}
                 aria-controls="device-panel"
                 data-nav-item
+                data-tint={deviceTint[d.id]}
                 onFocus={() => setDeviceId(d.id)}
                 onClick={() => setDeviceId(d.id)}
                 className={`flex items-center gap-2 rounded-full px-3.5 py-2 text-sm font-medium transition-colors ${

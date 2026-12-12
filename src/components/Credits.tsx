@@ -1,5 +1,6 @@
 import { creditRoles, footerNote } from '../data/credits'
 import { profile } from '../data/profile'
+import { defaultTint } from '../lib/tints'
 import { FocusZone } from '../nav/FocusZone'
 
 interface EndCard {
@@ -36,9 +37,13 @@ export function Credits() {
     <footer
       id="credits"
       aria-labelledby="credits-title"
+      data-tint={defaultTint}
       className="scroll-mt-topbar border-t border-line/60 px-gutter pt-20 pb-28 text-center"
     >
-      <h2 id="credits-title" className="font-mono text-xs tracking-[0.4em] text-fg-muted uppercase">
+      <h2
+        id="credits-title"
+        className="font-display text-xl font-bold tracking-[0.3em] text-fg-muted uppercase"
+      >
         Credits
       </h2>
 
@@ -53,7 +58,7 @@ export function Credits() {
         ))}
       </dl>
 
-      <p className="mt-16 font-mono text-xs tracking-[0.3em] text-fg-muted uppercase">
+      <p className="mt-16 text-xs tracking-[0.3em] text-fg-muted uppercase">
         Written, engineered &amp; debugged by
       </p>
       <p className="mt-3 font-display text-[clamp(3rem,10vw,8rem)] leading-[0.85] font-extrabold uppercase">
@@ -79,7 +84,7 @@ export function Credits() {
           >
             <span
               aria-hidden="true"
-              className="grid size-11 shrink-0 place-items-center rounded-md bg-surface-2 font-mono text-sm text-accent transition-colors group-hover:bg-accent group-hover:text-accent-ink group-focus:bg-accent group-focus:text-accent-ink"
+              className="grid size-11 shrink-0 place-items-center rounded-md bg-surface-2 text-sm font-semibold text-accent transition-colors group-hover:bg-accent group-hover:text-accent-ink group-focus:bg-accent group-focus:text-accent-ink"
             >
               {card.glyph}
             </span>
@@ -88,13 +93,13 @@ export function Credits() {
                 {card.label}
                 {card.external && <span className="sr-only"> (opens in a new tab)</span>}
               </span>
-              <span className="block truncate font-mono text-xs text-fg-muted">{card.detail}</span>
+              <span className="block truncate text-sm text-fg-muted">{card.detail}</span>
             </span>
           </a>
         ))}
       </FocusZone>
 
-      <p className="mt-20 font-mono text-xs tracking-[0.4em] text-fg-muted">— END OF BROADCAST —</p>
+      <p className="mt-20 text-xs tracking-[0.4em] text-fg-muted">— END OF BROADCAST —</p>
       <p className="mt-4 text-xs text-fg-muted">
         {footerNote} · © {new Date().getFullYear()} {profile.name}
       </p>

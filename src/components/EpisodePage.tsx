@@ -13,7 +13,7 @@ interface EpisodePageProps {
 }
 
 const SectionLabel = ({ children }: { children: string }) => (
-  <h3 className="font-mono text-xs tracking-[0.2em] text-accent uppercase">{children}</h3>
+  <h3 className="font-display text-xl font-bold tracking-wide text-accent uppercase">{children}</h3>
 )
 
 /** Project detail as a streaming "episode page": synopsis, cast, episodes, behind the scenes. */
@@ -44,8 +44,12 @@ export function EpisodePage({ project, index, next, onClose, onNext }: EpisodePa
       </header>
 
       <div className="relative -mt-10 px-5 pb-10 sm:-mt-20 sm:px-10 sm:pb-12">
-        <p className="font-mono text-xs tracking-[0.2em] text-fg-muted uppercase">
-          {episodeCode(index)} · {site.brand}+ Original
+        <p className="text-sm text-fg-muted">
+          <span className="font-mono text-xs tracking-[0.2em] text-accent">
+            {episodeCode(index)}
+          </span>
+          {' · '}
+          {site.brand}+ Original
         </p>
         <h2
           id={titleId}
@@ -53,7 +57,7 @@ export function EpisodePage({ project, index, next, onClose, onNext }: EpisodePa
         >
           {project.title}
         </h2>
-        {project.org && <p className="mt-1 font-mono text-sm text-accent">{project.org}</p>}
+        {project.org && <p className="mt-1 text-accent">{project.org}</p>}
 
         <div className="mt-8 grid gap-10 md:grid-cols-[minmax(0,1.7fr)_minmax(0,1fr)]">
           <div>
@@ -84,7 +88,7 @@ export function EpisodePage({ project, index, next, onClose, onNext }: EpisodePa
                 {project.cast.map((tech) => (
                   <li
                     key={tech}
-                    className="rounded border border-line bg-bg px-2.5 py-1 font-mono text-xs text-fg"
+                    className="rounded border border-line bg-bg px-2.5 py-1 text-sm text-fg"
                   >
                     {tech}
                   </li>
@@ -103,7 +107,7 @@ export function EpisodePage({ project, index, next, onClose, onNext }: EpisodePa
             >
               <h3
                 id="bts-title"
-                className="font-mono text-xs tracking-[0.2em] text-accent uppercase"
+                className="font-display text-xl font-bold tracking-wide text-accent uppercase"
               >
                 Behind the scenes <span className="text-fg-muted">· the hard problem</span>
               </h3>
@@ -123,8 +127,8 @@ export function EpisodePage({ project, index, next, onClose, onNext }: EpisodePa
           >
             <ProjectArt art={next.project.art} className="aspect-video w-28 shrink-0 rounded" />
             <span>
-              <span className="block font-mono text-xs text-fg-muted">
-                Up next · {episodeCode(next.index)}
+              <span className="block text-sm text-fg-muted">
+                Up next · <span className="font-mono text-xs">{episodeCode(next.index)}</span>
               </span>
               <span className="block font-display text-xl font-bold uppercase">
                 {next.project.title}

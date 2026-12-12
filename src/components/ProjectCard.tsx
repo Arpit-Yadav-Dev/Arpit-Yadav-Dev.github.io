@@ -1,5 +1,6 @@
 import type { Project } from '../data/projects'
 import { episodeCode } from '../lib/format'
+import { artTint } from '../lib/tints'
 import { ProjectArt } from './art/ProjectArt'
 
 interface ProjectCardProps {
@@ -18,6 +19,7 @@ export function ProjectCard({ project, index, size = 'large' }: ProjectCardProps
       <a
         href={href}
         data-nav-item
+        data-tint={artTint[project.art]}
         className="tv-card group flex flex-1 items-center gap-4 overflow-hidden rounded-lg bg-surface p-3 pr-5"
       >
         <span className="relative aspect-video w-32 shrink-0 overflow-hidden rounded-md sm:w-36">
@@ -38,6 +40,7 @@ export function ProjectCard({ project, index, size = 'large' }: ProjectCardProps
     <a
       href={href}
       data-nav-item
+      data-tint={artTint[project.art]}
       className="tv-card group flex h-full w-[80vw] flex-col overflow-hidden rounded-lg bg-surface sm:w-[clamp(18rem,30vw,34rem)]"
     >
       <span className="relative aspect-video overflow-hidden">

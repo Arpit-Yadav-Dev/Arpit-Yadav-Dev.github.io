@@ -1,5 +1,6 @@
 import { profile } from '../data/profile'
 import { site } from '../data/site'
+import { defaultTint } from '../lib/tints'
 import { FocusZone } from '../nav/FocusZone'
 import { MiniPlayer } from './player/MiniPlayer'
 
@@ -11,6 +12,7 @@ export function Hero() {
     <section
       id="top"
       aria-labelledby="hero-title"
+      data-tint={defaultTint}
       className="relative isolate grid min-h-[92svh] items-end gap-12 overflow-hidden px-gutter pt-[calc(var(--spacing-topbar)+3rem)] pb-14 lg:grid-cols-[minmax(0,1fr)_minmax(0,40rem)] lg:gap-16"
     >
       {/* Warm glow behind the player, fading into the page. */}
@@ -31,12 +33,12 @@ export function Hero() {
       )}
 
       <div className="max-w-3xl">
-        <p className="flex items-center gap-2 font-mono text-xs tracking-[0.25em] text-fg-muted uppercase">
-          <span className="font-display text-base font-extrabold tracking-wide text-fg">
+        <p className="flex items-baseline gap-1.5 font-display text-lg font-bold tracking-wide uppercase">
+          <span className="font-extrabold">
             {site.brand}
             <span className="text-accent">+</span>
           </span>
-          Original
+          <span className="text-fg-muted">Original</span>
         </p>
 
         <h1
@@ -50,7 +52,7 @@ export function Hero() {
 
         <ul
           aria-label="Details"
-          className="mt-4 flex flex-wrap items-center gap-x-3 gap-y-2 font-mono text-sm text-fg-muted"
+          className="mt-4 flex flex-wrap items-center gap-x-3 gap-y-2 text-sm text-fg-muted"
         >
           <li className="rounded-sm border border-fg-muted/60 px-1.5 py-px text-xs text-fg">
             {badge}
@@ -65,9 +67,7 @@ export function Hero() {
           ))}
         </ul>
 
-        <p className="mt-6 max-w-2xl text-base leading-relaxed text-fg-muted sm:text-lg">
-          {profile.about}
-        </p>
+        <p className="mt-6 text-base text-fg-muted sm:text-lg">{profile.tagline}</p>
 
         <FocusZone className="mt-9 flex flex-wrap gap-3">
           <a

@@ -12,6 +12,9 @@ export interface Profile {
   resumeUrl: string
   /** Hero metadata row, styled like a show listing. */
   meta: string[]
+  /** One line under the hero title. */
+  tagline: string
+  /** Longer bio, used for search and link previews. */
   about: string
   education: { degree: string; school: string; years: string }
   /**
@@ -32,6 +35,7 @@ export const profile: Profile = {
   linkedin: 'https://www.linkedin.com/in/arpityadav-74574826a',
   resumeUrl: '/Arpit-Yadav-Resume.pdf',
   meta: ['5 yrs', 'Node.js', 'React', 'Smart TV', 'Delhi NCR'],
+  tagline: 'I build multi-tenant streaming SaaS, video ad tech and smart TV apps.',
   about:
     'Full-stack engineer with 5 years of experience building web applications and OTT video platforms. I build multi-tenant streaming SaaS, video ad tech and smart TV apps, from Node.js/PostgreSQL backends to React frontends and TV players. I use AI coding tools daily and own the design, debugging and verification of what I ship.',
   education: {

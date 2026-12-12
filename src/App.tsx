@@ -1,14 +1,13 @@
 import { lazy, Suspense, useEffect, useState } from 'react'
+import { AmbientBackdrop } from './components/AmbientBackdrop'
 import { BootScreen } from './components/BootScreen'
 import { Credits } from './components/Credits'
 import { Hero } from './components/Hero'
-import { Rail } from './components/Rail'
 import { Seasons } from './components/Seasons'
 import { SeekBar } from './components/SeekBar'
-import { StackCard } from './components/StackCard'
+import { StackChain } from './components/StackChain'
 import { TopBar } from './components/TopBar'
 import { WorkSection } from './components/work/WorkSection'
-import { stack } from './data/stack'
 import { useEpisodeRoute } from './hooks/useEpisodeRoute'
 import { isLayerOpen, useHotkeys } from './hooks/useHotkeys'
 import { RemoteHint } from './nav/RemoteHint'
@@ -57,15 +56,12 @@ export default function App() {
       >
         Skip to featured work
       </a>
+      <AmbientBackdrop />
       <TopBar onOpenRemote={openRemote} />
       <main>
         <Hero />
         <WorkSection />
-        <Rail id="stack" title="Tech stack">
-          {stack.map((group) => (
-            <StackCard key={group.id} group={group} />
-          ))}
-        </Rail>
+        <StackChain />
         <Seasons />
       </main>
       <Credits />

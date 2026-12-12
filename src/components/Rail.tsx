@@ -5,8 +5,6 @@ import { FocusZone } from '../nav/FocusZone'
 interface RailProps {
   id: string
   title: string
-  /** Small mono line next to the title, e.g. a count. */
-  meta?: string
   /** Heading level, for rails nested inside another titled section. */
   titleAs?: 'h2' | 'h3'
   /** D-pad layout inside the rail; use grid when a slot stacks several items. */
@@ -19,7 +17,7 @@ interface RailProps {
  * Keyboard and D-pad users move with arrows; touch users swipe; mouse users get
  * edge arrows on hover.
  */
-export function Rail({ id, title, meta, titleAs: Heading = 'h2', kind, children }: RailProps) {
+export function Rail({ id, title, titleAs: Heading = 'h2', kind, children }: RailProps) {
   const headingId = `${id}-title`
   const wrapRef = useRef<HTMLDivElement>(null)
   const [edges, setEdges] = useState({ start: true, end: true })
@@ -58,7 +56,6 @@ export function Rail({ id, title, meta, titleAs: Heading = 'h2', kind, children 
         >
           {title}
         </Heading>
-        {meta && <span className="font-mono text-xs text-fg-muted">{meta}</span>}
       </div>
       <div ref={wrapRef} className="rail-wrap relative">
         <FocusZone
