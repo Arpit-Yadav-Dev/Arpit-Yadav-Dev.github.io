@@ -13,11 +13,11 @@ export function Hero() {
       aria-labelledby="hero-title"
       className="relative isolate flex min-h-[92svh] flex-col justify-end overflow-hidden px-gutter pt-[calc(var(--spacing-topbar)+3rem)] pb-14"
     >
-      <HeroArt className="absolute inset-0 -z-20 size-full opacity-70 md:opacity-100" />
-      {/* Fades: bottom-up on phones, left-to-right on wider screens, always into the page below. */}
+      <HeroArt className="absolute inset-0 -z-20 size-full opacity-60 lg:opacity-100" />
+      {/* Fades: bottom-up on phones and tablets, left-to-right on wide screens, always into the page below. */}
       <div
         aria-hidden="true"
-        className="absolute inset-0 -z-10 bg-linear-to-t from-bg via-bg/85 to-bg/10 md:bg-[linear-gradient(90deg,var(--color-bg)_0%,rgb(10_11_13/0.9)_38%,rgb(10_11_13/0.2)_72%,transparent_100%),linear-gradient(0deg,var(--color-bg)_0%,transparent_35%)]"
+        className="absolute inset-0 -z-10 bg-linear-to-t from-bg via-bg/85 to-bg/10 lg:bg-[linear-gradient(90deg,var(--color-bg)_0%,rgb(10_11_13/0.9)_38%,rgb(10_11_13/0.2)_72%,transparent_100%),linear-gradient(0deg,var(--color-bg)_0%,transparent_35%)]"
       />
 
       {profile.headshot && (

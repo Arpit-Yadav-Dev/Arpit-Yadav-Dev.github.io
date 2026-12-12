@@ -23,6 +23,9 @@ import {
 
 export type ZoneKind = 'row' | 'column' | 'grid'
 
+/** Fired on document (detail: Direction) when a move hits an edge, so the ring can nudge. */
+export const BUMP_EVENT = 'nav:bump'
+
 export const ZONE = '[data-nav-zone]'
 export const ITEM = '[data-nav-item]'
 const FIXED = '[data-nav-fixed]'
@@ -260,6 +263,7 @@ export function move(dir: Direction): boolean {
 
   const nextZone = findZoneInDirection(zone, current, dir)
   if (nextZone) focusAndReveal(entryItem(nextZone, current, dir))
+  else document.dispatchEvent(new CustomEvent(BUMP_EVENT, { detail: dir }))
   return true
 }
 

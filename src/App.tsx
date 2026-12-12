@@ -1,4 +1,4 @@
-import { lazy, Suspense, useState } from 'react'
+import { lazy, Suspense, useEffect, useState } from 'react'
 import { BootScreen } from './components/BootScreen'
 import { Credits } from './components/Credits'
 import { Hero } from './components/Hero'
@@ -17,7 +17,8 @@ import { isLayerOpen, useHotkeys } from './hooks/useHotkeys'
 import { RemoteHint } from './nav/RemoteHint'
 import { SpatialNavigation } from './nav/SpatialNavigation'
 
-const EpisodeLayer = lazy(() => import('./components/EpisodeLayer'))
+const loadEpisodeLayer = () => import('./components/EpisodeLayer')
+const EpisodeLayer = lazy(loadEpisodeLayer)
 const RemoteLayer = lazy(() => import('./components/RemoteLayer'))
 
 export default function App() {
@@ -26,6 +27,22 @@ export default function App() {
   const [remote, setRemote] = useState({ open: false, loaded: false })
   const openRemote = () => setRemote({ open: true, loaded: true })
   const closeRemote = () => setRemote((r) => ({ ...r, open: false }))
+
+  // Fetch the episode page as soon as a project card is focused or hovered, so opening is instant.
+  useEffect(() => {
+    const prefetch = (e: Event) => {
+      if (!(e.target instanceof Element) || !e.target.closest('a[href^="#/work/"]')) return
+      void loadEpisodeLayer()
+      document.removeEventListener('focusin', prefetch)
+      document.removeEventListener('pointerover', prefetch)
+    }
+    document.addEventListener('focusin', prefetch)
+    document.addEventListener('pointerover', prefetch)
+    return () => {
+      document.removeEventListener('focusin', prefetch)
+      document.removeEventListener('pointerover', prefetch)
+    }
+  }, [])
 
   useHotkeys((key, e) => {
     if (key !== '?') return
