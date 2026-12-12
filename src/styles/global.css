@@ -111,6 +111,91 @@
   }
 }
 
+/* ── Boot: CRT power-on (BootScreen.tsx) ──────────────────────── */
+@layer components {
+  .boot {
+    position: fixed;
+    inset: 0;
+    z-index: 70;
+    pointer-events: none;
+  }
+  .boot-half {
+    position: absolute;
+    left: 0;
+    right: 0;
+    height: 50.5%;
+    background: #000;
+    animation: 520ms var(--ease-tv) 420ms forwards;
+  }
+  .boot-half--top {
+    top: 0;
+    animation-name: boot-open-up;
+  }
+  .boot-half--bottom {
+    bottom: 0;
+    animation-name: boot-open-down;
+  }
+  .boot-line {
+    position: absolute;
+    top: 50%;
+    left: 0;
+    right: 0;
+    height: 2px;
+    margin-top: -1px;
+    background: var(--color-fg);
+    box-shadow:
+      0 0 12px 2px rgb(255 165 31 / 0.9),
+      0 0 60px 8px rgb(255 165 31 / 0.35);
+    transform: scaleX(0);
+    animation: boot-line 900ms var(--ease-tv) forwards;
+  }
+  .boot-channel {
+    position: absolute;
+    top: 1.5rem;
+    right: var(--spacing-gutter);
+    font-family: var(--font-mono);
+    font-size: 0.875rem;
+    letter-spacing: 0.2em;
+    color: var(--color-accent);
+    opacity: 0;
+    animation: boot-channel 1100ms linear forwards;
+  }
+}
+
+@keyframes boot-line {
+  0% {
+    transform: scaleX(0);
+    opacity: 1;
+  }
+  40% {
+    transform: scaleX(1);
+    opacity: 1;
+  }
+  100% {
+    transform: scaleX(1) scaleY(30);
+    opacity: 0;
+  }
+}
+@keyframes boot-open-up {
+  to {
+    transform: translateY(-100%);
+  }
+}
+@keyframes boot-open-down {
+  to {
+    transform: translateY(100%);
+  }
+}
+@keyframes boot-channel {
+  15%,
+  75% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

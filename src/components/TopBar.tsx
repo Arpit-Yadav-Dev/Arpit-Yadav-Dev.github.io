@@ -1,21 +1,29 @@
 import { site } from '../data/site'
+import { useScrolled } from '../hooks/useScrolled'
 import { FocusZone } from '../nav/FocusZone'
 
 export function TopBar() {
+  const scrolled = useScrolled()
+
   return (
     <header
       data-nav-fixed
-      className="fixed inset-x-0 top-0 z-40 h-topbar bg-linear-to-b from-bg/95 to-bg/0"
+      className={`fixed inset-x-0 top-0 z-40 h-topbar transition-[background-color,border-color] duration-300 ${
+        scrolled
+          ? 'border-b border-line/70 bg-bg/90 backdrop-blur-md'
+          : 'border-b border-transparent bg-linear-to-b from-bg/80 to-transparent'
+      }`}
     >
       <FocusZone
         as="nav"
         label="Primary"
-        className="flex h-full items-center gap-1 px-gutter text-sm"
+        className="rail flex h-full items-center gap-1 overflow-x-auto px-gutter text-sm"
       >
         <a
           href="#top"
           data-nav-item
-          className="mr-4 rounded-md px-2 py-1 font-display text-2xl font-extrabold tracking-wide"
+          aria-label={`${site.brand}+ home`}
+          className="mr-2 shrink-0 rounded-md px-2 py-1 font-display text-2xl font-extrabold tracking-wide sm:mr-6"
         >
           {site.brand}
           <span className="text-accent">+</span>
@@ -25,7 +33,7 @@ export function TopBar() {
             key={section.id}
             href={`#${section.id}`}
             data-nav-item
-            className="hidden rounded-md px-3 py-1.5 text-fg-muted transition-colors hover:text-fg focus:text-fg sm:block"
+            className="shrink-0 rounded-md px-2.5 py-1.5 text-fg-muted transition-colors hover:text-fg focus:text-fg sm:px-3"
           >
             {section.label}
           </a>

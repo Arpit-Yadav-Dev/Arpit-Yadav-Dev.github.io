@@ -1,3 +1,4 @@
+import { BootScreen } from './components/BootScreen'
 import { Credits } from './components/Credits'
 import { Hero } from './components/Hero'
 import { PlatformCard } from './components/PlatformCard'
@@ -44,6 +45,7 @@ export default function App() {
       <Credits />
       <SpatialNavigation />
       <RemoteHint />
+      <BootScreen />
     </>
   )
 }
