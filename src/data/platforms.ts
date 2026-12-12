@@ -1,41 +1,41 @@
-/** Which original device outline a platform card uses (see src/components/art). */
-export type PlatformDevice = 'tv' | 'desktop' | 'browser'
+/**
+ * Platforms I've shipped on, grouped by device type. These drive the hero mini-player's
+ * device switcher (TV / Desktop / Web): picking one morphs the player frame and shows
+ * the platforms and detail below.
+ */
+export type DeviceId = 'tv' | 'desktop' | 'web'
 
-export interface Platform {
-  id: string
-  name: string
-  kind: string
+export interface Device {
+  id: DeviceId
+  /** Switcher label. */
+  label: string
+  /** Platforms shipped on for this device type. */
+  platforms: string[]
   detail: string
-  device: PlatformDevice
+  /** Text shown in the player's on-screen display. */
+  osd: string
 }
 
-export const platforms: Platform[] = [
+export const devices: Device[] = [
   {
-    id: 'tizen',
-    name: 'Samsung Tizen',
-    kind: 'Smart TV',
-    detail: 'Streaming app with Widevine DRM via Shaka Player',
-    device: 'tv',
+    id: 'tv',
+    label: 'TV',
+    platforms: ['Samsung Tizen', 'LG webOS'],
+    detail: 'Smart TV streaming apps with Widevine DRM via Shaka Player.',
+    osd: 'Smart TV',
   },
   {
-    id: 'webos',
-    name: 'LG webOS',
-    kind: 'Smart TV',
-    detail: 'Streaming app with Widevine DRM via Shaka Player',
-    device: 'tv',
-  },
-  {
-    id: 'electron',
-    name: 'Electron desktop',
-    kind: 'Windows · macOS (Intel & Apple Silicon)',
-    detail: 'Desktop streaming app with castLabs DRM',
-    device: 'desktop',
+    id: 'desktop',
+    label: 'Desktop',
+    platforms: ['Electron', 'Windows', 'macOS (Intel & Apple Silicon)'],
+    detail: 'Desktop streaming apps with castLabs DRM.',
+    osd: 'Desktop',
   },
   {
     id: 'web',
-    name: 'Web',
-    kind: 'Browser',
-    detail: 'Streaming web apps, admin CMS and dashboards',
-    device: 'browser',
+    label: 'Web',
+    platforms: ['Browser'],
+    detail: 'Streaming web apps, admin CMS and dashboards.',
+    osd: 'Web',
   },
 ]

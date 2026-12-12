@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react'
+import type { ZoneKind } from '../nav/engine'
 import { FocusZone } from '../nav/FocusZone'
 
 interface RailProps {
@@ -6,6 +7,10 @@ interface RailProps {
   title: string
   /** Small mono line next to the title, e.g. a count. */
   meta?: string
+  /** Heading level, for rails nested inside another titled section. */
+  titleAs?: 'h2' | 'h3'
+  /** D-pad layout inside the rail; use grid when a slot stacks several items. */
+  kind?: ZoneKind
   children: ReactNode
 }
 
@@ -14,7 +19,7 @@ interface RailProps {
  * Keyboard and D-pad users move with arrows; touch users swipe; mouse users get
  * edge arrows on hover.
  */
-export function Rail({ id, title, meta, children }: RailProps) {
+export function Rail({ id, title, meta, titleAs: Heading = 'h2', kind, children }: RailProps) {
   const headingId = `${id}-title`
   const wrapRef = useRef<HTMLDivElement>(null)
   const [edges, setEdges] = useState({ start: true, end: true })
@@ -45,17 +50,20 @@ export function Rail({ id, title, meta, children }: RailProps) {
   return (
     <section id={id} aria-labelledby={headingId} className="scroll-mt-topbar py-5">
       <div className="flex items-baseline gap-3 px-gutter">
-        <h2
+        <Heading
           id={headingId}
-          className="font-display text-2xl font-bold tracking-wide uppercase sm:text-3xl"
+          className={`font-display font-bold tracking-wide uppercase ${
+            Heading === 'h2' ? 'text-2xl sm:text-3xl' : 'text-xl text-fg-muted'
+          }`}
         >
           {title}
-        </h2>
+        </Heading>
         {meta && <span className="font-mono text-xs text-fg-muted">{meta}</span>}
       </div>
       <div ref={wrapRef} className="rail-wrap relative">
         <FocusZone
           as="ul"
+          kind={kind}
           label={title}
           className="rail relative flex gap-4 overflow-x-auto scroll-px-gutter px-gutter py-6"
         >

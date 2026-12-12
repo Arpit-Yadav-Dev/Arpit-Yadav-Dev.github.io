@@ -2,15 +2,12 @@ import { lazy, Suspense, useEffect, useState } from 'react'
 import { BootScreen } from './components/BootScreen'
 import { Credits } from './components/Credits'
 import { Hero } from './components/Hero'
-import { PlatformCard } from './components/PlatformCard'
-import { ProjectCard } from './components/ProjectCard'
 import { Rail } from './components/Rail'
 import { Seasons } from './components/Seasons'
 import { SeekBar } from './components/SeekBar'
 import { StackCard } from './components/StackCard'
 import { TopBar } from './components/TopBar'
-import { platforms } from './data/platforms'
-import { projects } from './data/projects'
+import { WorkSection } from './components/work/WorkSection'
 import { stack } from './data/stack'
 import { useEpisodeRoute } from './hooks/useEpisodeRoute'
 import { isLayerOpen, useHotkeys } from './hooks/useHotkeys'
@@ -63,16 +60,7 @@ export default function App() {
       <TopBar onOpenRemote={openRemote} />
       <main>
         <Hero />
-        <Rail id="work" title="Featured work">
-          {projects.map((project, i) => (
-            <ProjectCard key={project.slug} project={project} index={i} />
-          ))}
-        </Rail>
-        <Rail id="platforms" title="Platforms I've shipped on">
-          {platforms.map((platform) => (
-            <PlatformCard key={platform.id} platform={platform} />
-          ))}
-        </Rail>
+        <WorkSection />
         <Rail id="stack" title="Tech stack">
           {stack.map((group) => (
             <StackCard key={group.id} group={group} />

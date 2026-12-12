@@ -1,7 +1,7 @@
 import { profile } from '../data/profile'
 import { site } from '../data/site'
 import { FocusZone } from '../nav/FocusZone'
-import { HeroArt } from './art/HeroArt'
+import { MiniPlayer } from './player/MiniPlayer'
 
 /** "Featured title" banner, like the top of a streaming app's home screen. */
 export function Hero() {
@@ -11,13 +11,12 @@ export function Hero() {
     <section
       id="top"
       aria-labelledby="hero-title"
-      className="relative isolate flex min-h-[92svh] flex-col justify-end overflow-hidden px-gutter pt-[calc(var(--spacing-topbar)+3rem)] pb-14"
+      className="relative isolate grid min-h-[92svh] items-end gap-12 overflow-hidden px-gutter pt-[calc(var(--spacing-topbar)+3rem)] pb-14 lg:grid-cols-[minmax(0,1fr)_minmax(0,40rem)] lg:gap-16"
     >
-      <HeroArt className="absolute inset-0 -z-20 size-full opacity-60 lg:opacity-100" />
-      {/* Fades: bottom-up on phones and tablets, left-to-right on wide screens, always into the page below. */}
+      {/* Warm glow behind the player, fading into the page. */}
       <div
         aria-hidden="true"
-        className="absolute inset-0 -z-10 bg-linear-to-t from-bg via-bg/85 to-bg/10 lg:bg-[linear-gradient(90deg,var(--color-bg)_0%,rgb(10_11_13/0.9)_38%,rgb(10_11_13/0.2)_72%,transparent_100%),linear-gradient(0deg,var(--color-bg)_0%,transparent_35%)]"
+        className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_60%_55%_at_75%_45%,rgb(255_165_31/0.10),transparent_70%)]"
       />
 
       {profile.headshot && (
@@ -98,6 +97,8 @@ export function Hero() {
           </a>
         </FocusZone>
       </div>
+
+      <MiniPlayer />
     </section>
   )
 }

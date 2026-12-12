@@ -1,4 +1,15 @@
-/** Site-wide settings and the top-bar sections (ids must match section ids on the page). */
+/** Top-bar sections; ids must match section ids on the page. Each is also a seek-bar chapter. */
+const sections = [
+  { id: 'work', label: 'Work' },
+  { id: 'stack', label: 'Stack' },
+  { id: 'seasons', label: 'Seasons' },
+  { id: 'credits', label: 'Credits' },
+]
+
+/** Chapters = the hero plus each section, so number keys run 1…N. */
+const chapterCount = sections.length + 1
+
+/** Site-wide settings. */
 export const site = {
   url: 'https://arpit-yadav-dev.github.io/',
   brand: 'ARPIT',
@@ -17,15 +28,9 @@ export const site = {
     { keys: ['←', '↑', '→', '↓'], action: 'Move between cards and rows' },
     { keys: ['Enter'], action: 'Open or select' },
     { keys: ['Esc', 'Backspace'], action: 'Back' },
-    { keys: ['1–6'], action: 'Jump to a chapter' },
+    { keys: [`1–${chapterCount}`], action: 'Jump to a chapter' },
     { keys: ['Tab'], action: 'Next row (Shift+Tab for previous)' },
     { keys: ['?'], action: 'Show or hide this remote' },
   ],
-  sections: [
-    { id: 'work', label: 'Work' },
-    { id: 'platforms', label: 'Platforms' },
-    { id: 'stack', label: 'Stack' },
-    { id: 'seasons', label: 'Seasons' },
-    { id: 'credits', label: 'Credits' },
-  ],
+  sections,
 }

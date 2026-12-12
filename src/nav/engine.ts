@@ -106,6 +106,10 @@ function moveWithinZone(zone: HTMLElement, current: HTMLElement, dir: Direction)
   return items[index + (isForward(dir) ? 1 : -1)] ?? null
 }
 
+function overlapsVertically(a: Rect, b: Rect) {
+  return a.top < b.bottom && b.top < a.bottom
+}
+
 /** Zones whose near edges are within this many px count as the same "row" of the layout. */
 const SAME_ROW = 64
 
@@ -122,6 +126,8 @@ function findZoneInDirection(currentZone: HTMLElement, current: HTMLElement, dir
     )
     .map((zone) => ({ zone, rect: docRect(zone) }))
     .filter(({ rect }) => isBeyond(fromZone, rect, dir))
+    // Sideways moves stay on the same band of the page: ← → never jump up or down.
+    .filter(({ rect }) => !isHorizontal(dir) || overlapsVertically(fromZone, rect))
     .map(({ zone, rect }) => ({
       zone,
       gap: primaryGap(fromZone, rect, dir),
