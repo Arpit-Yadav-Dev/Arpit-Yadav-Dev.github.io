@@ -1,0 +1,122 @@
+@import 'tailwindcss';
+
+/* ── Design tokens ─────────────────────────────────────────────── */
+@theme {
+  --color-bg: #0a0b0d;
+  --color-surface: #14161a;
+  --color-surface-2: #1e2127;
+  --color-line: #2a2e36;
+  --color-fg: #f4f1ea;
+  --color-fg-muted: #a3a7b0;
+  --color-accent: #ffa51f; /* tally amber */
+  --color-accent-ink: #1a1000; /* text on amber */
+  --color-live: #ff4d3d;
+
+  --font-display: 'Big Shoulders Display Variable', 'Arial Narrow', sans-serif;
+  --font-sans: 'Inter Tight Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, 'SFMono-Regular', monospace;
+
+  /* Page side padding: phone → TV. */
+  --spacing-gutter: clamp(1.25rem, 4.5vw, 6rem);
+  --spacing-topbar: 4rem;
+
+  --ease-tv: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+/* ── Base ──────────────────────────────────────────────────────── */
+@layer base {
+  html {
+    background: var(--color-bg);
+    color: var(--color-fg);
+    color-scheme: dark;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    min-height: 100dvh;
+  }
+
+  ::selection {
+    background: var(--color-accent);
+    color: var(--color-accent-ink);
+  }
+
+  /* Fallback focus style for anything the D-pad ring doesn't cover. */
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
+  }
+
+  /* In keyboard mode the shared ring replaces the outline on nav items. */
+  html[data-input='keyboard'] [data-nav-item]:focus {
+    outline: none;
+  }
+
+  /* Pointer users never see a ring or outline after clicking. */
+  html[data-input='pointer'] [data-nav-item]:focus:not(:focus-visible) {
+    outline: none;
+  }
+}
+
+/* ── Components ────────────────────────────────────────────────── */
+@layer components {
+  .focus-ring {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 60;
+    pointer-events: none;
+    opacity: 0;
+    border: 3px solid var(--color-accent);
+    box-shadow:
+      0 0 0 1px rgb(0 0 0 / 0.6),
+      0 0 28px rgb(255 165 31 / 0.35);
+    transition: opacity 120ms linear;
+    will-change: transform, width, height;
+  }
+
+  /* Cards lift when focused (keyboard) or hovered (mouse). */
+  .tv-card {
+    transition:
+      transform 220ms var(--ease-tv),
+      background-color 220ms var(--ease-tv);
+  }
+  @media (hover: hover) {
+    html[data-input='pointer'] .tv-card:hover {
+      transform: scale(1.04);
+    }
+  }
+  html[data-input='keyboard'] .tv-card:focus {
+    transform: scale(1.06);
+  }
+
+  /* Horizontal rails: native scroll, hidden scrollbar, swipe-snap on touch. */
+  .rail {
+    scrollbar-width: none;
+    overscroll-behavior-x: contain;
+  }
+  .rail::-webkit-scrollbar {
+    display: none;
+  }
+  @media (pointer: coarse) {
+    .rail {
+      scroll-snap-type: x mandatory;
+    }
+    .rail > * {
+      scroll-snap-align: start;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
