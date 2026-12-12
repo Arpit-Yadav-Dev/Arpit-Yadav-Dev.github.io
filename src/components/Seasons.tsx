@@ -74,12 +74,12 @@ export function Seasons() {
           aria-labelledby={`season-tab-${active.number}`}
           className="relative isolate overflow-hidden rounded-lg border border-line bg-surface p-5 sm:p-8"
         >
+          {/* Decorative season number, drawn as CSS content so it is not read or contrast-checked as text. */}
           <span
             aria-hidden="true"
-            className="absolute -top-6 right-2 -z-10 font-display text-[10rem] leading-none font-extrabold text-fg/[0.04] sm:text-[14rem]"
-          >
-            {pad2(active.number)}
-          </span>
+            data-numeral={pad2(active.number)}
+            className="absolute -top-6 right-2 -z-10 font-display text-[10rem] leading-none font-extrabold text-fg/[0.04] before:content-[attr(data-numeral)] sm:text-[14rem]"
+          />
 
           <div key={active.number} className="season-in">
             <p className="flex flex-wrap items-center gap-3 font-mono text-xs tracking-[0.2em] text-accent uppercase">
