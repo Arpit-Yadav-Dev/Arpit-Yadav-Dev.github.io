@@ -8,6 +8,8 @@ interface FocusZoneProps {
   className?: string
   /** Accessible name, e.g. for a <nav> or a rail list. */
   label?: string
+  /** ARIA role for the zone element, e.g. "tablist". */
+  role?: string
   children: ReactNode
 }
 
@@ -17,6 +19,7 @@ export function FocusZone({
   as: Tag = 'div',
   className,
   label,
+  role,
   children,
 }: FocusZoneProps) {
   const ref = useRef<HTMLElement | null>(null)
@@ -33,6 +36,7 @@ export function FocusZone({
       }}
       data-nav-zone={kind}
       aria-label={label}
+      role={role}
       className={className}
     >
       {children}

@@ -139,6 +139,19 @@
   }
 }
 
+/* Season panel content fades up when the season changes. */
+@layer components {
+  .season-in {
+    animation: season-in 260ms var(--ease-tv);
+  }
+}
+@keyframes season-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+
 /* ── Boot: CRT power-on (BootScreen.tsx) ──────────────────────── */
 @layer components {
   .boot {
