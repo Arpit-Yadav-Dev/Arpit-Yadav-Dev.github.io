@@ -262,3 +262,13 @@ export function move(dir: Direction): boolean {
   if (nextZone) focusAndReveal(entryItem(nextZone, current, dir))
   return true
 }
+
+/** Focus the first zone inside `container` (e.g. a page section), as if arriving from above. */
+export function focusFirstIn(container: Element): boolean {
+  const zone = [...container.querySelectorAll<HTMLElement>(ZONE)].find(
+    (z) => getItems(z).length > 0,
+  )
+  if (!zone) return false
+  focusAndReveal(entryItem(zone, null, 'down'))
+  return true
+}

@@ -1,4 +1,4 @@
-import { m } from 'motion/react'
+import { LazyMotion, MotionConfig, domAnimation, m } from 'motion/react'
 import { useEffect, useEffectEvent, useRef, type ReactNode } from 'react'
 import { createPortal } from 'react-dom'
 import { focusAndReveal } from '../nav/engine'
@@ -14,6 +14,15 @@ interface DialogProps {
   children: ReactNode
 }
 
+/** Motion features for lazy-loaded layers: small bundle, honours reduced motion. */
+export function MotionScope({ children }: { children: ReactNode }) {
+  return (
+    <LazyMotion features={domAnimation} strict>
+      <MotionConfig reducedMotion="user">{children}</MotionConfig>
+    </LazyMotion>
+  )
+}
+
 const isEditable = (target: EventTarget | null) =>
   target instanceof HTMLElement &&
   (target.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(target.tagName))
@@ -21,8 +30,8 @@ const isEditable = (target: EventTarget | null) =>
 /**
  * Modal shell shared by the episode page and the remote overlay. While open, the page
  * behind is inert, scrolling is locked, and only this layer's D-pad zones are reachable.
- * Esc or Backspace act like a TV remote's Back button. Must be rendered inside <LazyMotion>
- * and <AnimatePresence> for the enter/exit animation.
+ * Esc or Backspace act like a TV remote's Back button. Render inside <MotionScope> and
+ * <AnimatePresence> for the enter/exit animation.
  */
 export function Dialog({
   labelledBy,

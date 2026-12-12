@@ -1,4 +1,4 @@
-import { lazy, Suspense } from 'react'
+import { lazy, Suspense, useState } from 'react'
 import { BootScreen } from './components/BootScreen'
 import { Credits } from './components/Credits'
 import { Hero } from './components/Hero'
@@ -6,19 +6,34 @@ import { PlatformCard } from './components/PlatformCard'
 import { ProjectCard } from './components/ProjectCard'
 import { Rail } from './components/Rail'
 import { Seasons } from './components/Seasons'
+import { SeekBar } from './components/SeekBar'
 import { StackCard } from './components/StackCard'
 import { TopBar } from './components/TopBar'
 import { platforms } from './data/platforms'
 import { projects } from './data/projects'
 import { stack } from './data/stack'
 import { useEpisodeRoute } from './hooks/useEpisodeRoute'
+import { isLayerOpen, useHotkeys } from './hooks/useHotkeys'
 import { RemoteHint } from './nav/RemoteHint'
 import { SpatialNavigation } from './nav/SpatialNavigation'
 
 const EpisodeLayer = lazy(() => import('./components/EpisodeLayer'))
+const RemoteLayer = lazy(() => import('./components/RemoteLayer'))
 
 export default function App() {
   const episode = useEpisodeRoute()
+  // The remote overlay's code loads the first time it is opened, then stays for its exit animation.
+  const [remote, setRemote] = useState({ open: false, loaded: false })
+  const openRemote = () => setRemote({ open: true, loaded: true })
+  const closeRemote = () => setRemote((r) => ({ ...r, open: false }))
+
+  useHotkeys((key, e) => {
+    if (key !== '?') return
+    if (remote.open) closeRemote()
+    else if (!isLayerOpen()) openRemote()
+    else return
+    e.preventDefault()
+  })
 
   return (
     <>
@@ -28,7 +43,7 @@ export default function App() {
       >
         Skip to featured work
       </a>
-      <TopBar />
+      <TopBar onOpenRemote={openRemote} />
       <main>
         <Hero />
         <Rail id="work" title="Featured work">
@@ -54,6 +69,12 @@ export default function App() {
           <EpisodeLayer slug={episode.slug} onClose={episode.close} onNavigate={episode.goTo} />
         </Suspense>
       )}
+      {remote.loaded && (
+        <Suspense fallback={null}>
+          <RemoteLayer open={remote.open} onClose={closeRemote} />
+        </Suspense>
+      )}
+      <SeekBar />
       <SpatialNavigation />
       <RemoteHint />
       <BootScreen />

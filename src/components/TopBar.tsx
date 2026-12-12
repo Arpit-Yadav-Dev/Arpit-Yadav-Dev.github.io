@@ -2,7 +2,7 @@ import { site } from '../data/site'
 import { useScrolled } from '../hooks/useScrolled'
 import { FocusZone } from '../nav/FocusZone'
 
-export function TopBar() {
+export function TopBar({ onOpenRemote }: { onOpenRemote: () => void }) {
   const scrolled = useScrolled()
 
   return (
@@ -38,6 +38,16 @@ export function TopBar() {
             {section.label}
           </a>
         ))}
+        <button
+          type="button"
+          data-nav-item
+          onClick={onOpenRemote}
+          aria-keyshortcuts="?"
+          className="ml-auto hidden shrink-0 items-center gap-2 rounded-md px-2.5 py-1.5 text-fg-muted transition-colors hover:text-fg focus:text-fg [@media(hover:hover)_and_(pointer:fine)]:inline-flex"
+        >
+          Remote
+          <kbd className="rounded border border-line px-1.5 font-mono text-[11px]">?</kbd>
+        </button>
       </FocusZone>
     </header>
   )
