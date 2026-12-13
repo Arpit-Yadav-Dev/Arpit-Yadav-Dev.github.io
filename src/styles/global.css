@@ -512,6 +512,115 @@
   }
 }
 
+/* ── Labs (components/labs) ───────────────────────────────────── */
+@layer components {
+  /* Transcoder pipeline: same pulse as the signal chain, horizontal from sm up. */
+  .pipe-step {
+    --chain-step: 0.7s;
+    --chain-cycle: 7s;
+  }
+  .pipe-dot {
+    position: absolute;
+    top: 0.2rem;
+    left: 0;
+    width: 0.75rem;
+    height: 0.75rem;
+    border-radius: 9999px;
+    border: 2px solid var(--color-accent);
+    background: var(--color-bg);
+    animation: chain-node var(--chain-cycle) linear infinite;
+    animation-delay: calc(var(--i) * var(--chain-step));
+  }
+  .pipe-seg {
+    position: absolute;
+    top: 1.2rem;
+    bottom: 0.05rem;
+    left: calc(0.375rem - 1px);
+    width: 2px;
+    overflow: hidden;
+    background: var(--color-line);
+  }
+  .pipe-seg::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to bottom, transparent, var(--color-accent) 80%, #fff3d6);
+    transform: translateY(-100%);
+    animation: chain-pulse-y var(--chain-cycle) linear infinite;
+    animation-delay: calc(var(--i) * var(--chain-step));
+  }
+  @media (width >= 40rem) {
+    .pipe-dot {
+      top: 0;
+    }
+    .pipe-seg {
+      top: calc(0.375rem - 1px);
+      bottom: auto;
+      left: 1rem;
+      right: 0.2rem;
+      width: auto;
+      height: 2px;
+    }
+    .pipe-seg::after {
+      background: linear-gradient(to right, transparent, var(--color-accent) 80%, #fff3d6);
+      transform: translateX(-100%);
+      animation-name: chain-pulse-x;
+    }
+  }
+
+  /* Companion art: walk on, ask, walk off. At rest (no animation) the scene is fully shown. */
+  .companion-walker {
+    animation: companion-walk 9s var(--ease-tv) infinite;
+  }
+  .companion-bubble {
+    transform-box: fill-box;
+    transform-origin: 85% 100%;
+    animation: companion-bubble 9s var(--ease-tv) infinite;
+  }
+  .companion-bob {
+    animation: companion-bob 0.5s ease-in-out infinite alternate;
+  }
+}
+
+@keyframes companion-walk {
+  0% {
+    transform: translateX(90px);
+  }
+  14%,
+  80% {
+    transform: translateX(0);
+  }
+  96%,
+  100% {
+    transform: translateX(90px);
+  }
+}
+@keyframes companion-bubble {
+  0%,
+  16% {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+  22%,
+  72% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  78%,
+  100% {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+}
+@keyframes companion-bob {
+  from {
+    transform: translate(262px, 150px);
+  }
+  to {
+    transform: translate(262px, 147px);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
@@ -522,13 +631,20 @@
   }
   /* Looping signal animations would flicker at 0.01ms: show the chain lit and still instead. */
   .chain-dot,
-  .chain-seg::after {
+  .chain-seg::after,
+  .pipe-dot,
+  .pipe-seg::after,
+  .companion-walker,
+  .companion-bubble,
+  .companion-bob {
     animation: none !important;
   }
-  .chain-dot {
+  .chain-dot,
+  .pipe-dot {
     background: var(--color-accent);
   }
-  .chain-seg {
+  .chain-seg,
+  .pipe-seg {
     background: rgb(255 165 31 / 0.5);
   }
   .ambient {

@@ -23,3 +23,9 @@ export const deviceTint: Record<DeviceId, string> = {
 
 /** Indexed newest first, matching the seasons list. */
 export const seasonTints = ['#ffa51f', '#ff4d3d', '#4f7dff']
+
+/** Labs pilots, keyed by lab id. */
+export const labTint: Record<string, string> = {
+  companion: '#2fc4b2',
+  transcoder: '#ff4d3d',
+}

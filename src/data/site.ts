@@ -2,6 +2,7 @@
 const sections = [
   { id: 'work', label: 'Work' },
   { id: 'stack', label: 'Stack' },
+  { id: 'labs', label: 'Labs' },
   { id: 'seasons', label: 'Seasons' },
   { id: 'credits', label: 'Credits' },
 ]

@@ -17,13 +17,13 @@ export function TopBar({ onOpenRemote }: { onOpenRemote: () => void }) {
       <FocusZone
         as="nav"
         label="Primary"
-        className="rail flex h-full items-center gap-1 overflow-x-auto px-gutter text-sm"
+        className="rail flex h-full items-center gap-0.5 overflow-x-auto px-4 text-sm sm:gap-1 sm:px-gutter"
       >
         <a
           href="#top"
           data-nav-item
           aria-label={`${site.brand}+ home`}
-          className="mr-2 shrink-0 rounded-md px-2 py-1 font-display text-2xl font-extrabold tracking-wide sm:mr-6"
+          className="mr-1 shrink-0 rounded-md px-1.5 py-1 font-display text-xl font-extrabold tracking-wide sm:mr-6 sm:text-2xl"
         >
           {site.brand}
           <span className="text-accent">+</span>
@@ -33,7 +33,7 @@ export function TopBar({ onOpenRemote }: { onOpenRemote: () => void }) {
             key={section.id}
             href={`#${section.id}`}
             data-nav-item
-            className="shrink-0 rounded-md px-2.5 py-1.5 text-fg-muted transition-colors hover:text-fg focus:text-fg sm:px-3"
+            className="shrink-0 rounded-md px-1.5 py-1.5 text-fg-muted transition-colors hover:text-fg focus:text-fg sm:px-3"
           >
             {section.label}
           </a>

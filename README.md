@@ -30,6 +30,7 @@ All text lives in `src/data/`. Edit these files; you should not need to touch an
 | `seasons.ts`   | Experience, newest first                                                                                                                           |
 | `stack.ts`     | Tech stack signal chain: each stage and the tools under it                                                                                         |
 | `platforms.ts` | Devices in the hero player (TV / Desktop / Web) and their platforms                                                                                |
+| `labs.ts`      | Labs: side-project "pilot episodes" and the transcoder pipeline stages                                                                             |
 | `credits.ts`   | The credit roll at the end of the page and the footer note                                                                                         |
 | `site.ts`      | Site URL, top-bar sections, remote controls list, and the search / link-preview text (`seo`)                                                       |
 

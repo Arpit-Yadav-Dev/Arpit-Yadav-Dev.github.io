@@ -4,6 +4,7 @@ import { BootScreen } from './components/BootScreen'
 import { ChunkBoundary } from './components/ChunkBoundary'
 import { Credits } from './components/Credits'
 import { Hero } from './components/Hero'
+import { Labs } from './components/labs/Labs'
 import { Seasons } from './components/Seasons'
 import { SeekBar } from './components/SeekBar'
 import { StackChain } from './components/StackChain'
@@ -65,6 +66,7 @@ export default function App() {
         <Hero />
         <WorkSection />
         <StackChain />
+        <Labs />
         <Seasons />
       </main>
       <Credits />
