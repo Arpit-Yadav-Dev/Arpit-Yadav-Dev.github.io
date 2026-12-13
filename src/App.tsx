@@ -1,6 +1,7 @@
 import { lazy, Suspense, useEffect, useState } from 'react'
 import { AmbientBackdrop } from './components/AmbientBackdrop'
 import { BootScreen } from './components/BootScreen'
+import { ChunkBoundary } from './components/ChunkBoundary'
 import { Credits } from './components/Credits'
 import { Hero } from './components/Hero'
 import { Seasons } from './components/Seasons'
@@ -10,12 +11,13 @@ import { TopBar } from './components/TopBar'
 import { WorkSection } from './components/work/WorkSection'
 import { useEpisodeRoute } from './hooks/useEpisodeRoute'
 import { isLayerOpen, useHotkeys } from './hooks/useHotkeys'
+import { loadChunk } from './lib/loadChunk'
 import { RemoteHint } from './nav/RemoteHint'
 import { SpatialNavigation } from './nav/SpatialNavigation'
 
-const loadEpisodeLayer = () => import('./components/EpisodeLayer')
-const EpisodeLayer = lazy(loadEpisodeLayer)
-const RemoteLayer = lazy(() => import('./components/RemoteLayer'))
+const importEpisodeLayer = () => import('./components/EpisodeLayer')
+const EpisodeLayer = lazy(loadChunk(importEpisodeLayer))
+const RemoteLayer = lazy(loadChunk(() => import('./components/RemoteLayer')))
 
 export default function App() {
   const episode = useEpisodeRoute()
@@ -28,7 +30,8 @@ export default function App() {
   useEffect(() => {
     const prefetch = (e: Event) => {
       if (!(e.target instanceof Element) || !e.target.closest('a[href^="#/work/"]')) return
-      void loadEpisodeLayer()
+      // Just a warm-up: a failure here is handled when the page really opens.
+      importEpisodeLayer().catch(() => {})
       document.removeEventListener('focusin', prefetch)
       document.removeEventListener('pointerover', prefetch)
     }
@@ -66,14 +69,18 @@ export default function App() {
       </main>
       <Credits />
       {episode.everOpened && (
-        <Suspense fallback={null}>
-          <EpisodeLayer slug={episode.slug} onClose={episode.close} onNavigate={episode.goTo} />
-        </Suspense>
+        <ChunkBoundary>
+          <Suspense fallback={null}>
+            <EpisodeLayer slug={episode.slug} onClose={episode.close} onNavigate={episode.goTo} />
+          </Suspense>
+        </ChunkBoundary>
       )}
       {remote.loaded && (
-        <Suspense fallback={null}>
-          <RemoteLayer open={remote.open} onClose={closeRemote} />
-        </Suspense>
+        <ChunkBoundary>
+          <Suspense fallback={null}>
+            <RemoteLayer open={remote.open} onClose={closeRemote} />
+          </Suspense>
+        </ChunkBoundary>
       )}
       <SeekBar />
       <SpatialNavigation />
