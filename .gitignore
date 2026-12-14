@@ -8,3 +8,4 @@ dist
 
 # Local-only instructions for Claude Code (kept out of the public repo)
 CLAUDE.md
+design/

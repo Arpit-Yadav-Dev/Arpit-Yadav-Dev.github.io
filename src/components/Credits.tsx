@@ -8,7 +8,6 @@ interface EndCard {
   detail: string
   glyph: string
   href: string
-  download?: boolean
   external?: boolean
 }
 
@@ -28,7 +27,13 @@ const endCards: EndCard[] = [
     href: profile.linkedin,
     external: true,
   },
-  { label: 'Resume', detail: 'Download PDF', glyph: '↓', href: profile.resumeUrl, download: true },
+  {
+    label: 'Resume',
+    detail: 'Open PDF',
+    glyph: '↓',
+    href: profile.resumeUrl,
+    external: true,
+  },
 ]
 
 /** End screen: a credit roll, then the ways to get in touch. */
@@ -78,7 +83,6 @@ export function Credits() {
             key={card.label}
             href={card.href}
             data-nav-item
-            {...(card.download && { download: true })}
             {...(card.external && { target: '_blank', rel: 'noopener noreferrer' })}
             className="tv-card group flex items-center gap-4 rounded-lg border border-line bg-surface p-4"
           >

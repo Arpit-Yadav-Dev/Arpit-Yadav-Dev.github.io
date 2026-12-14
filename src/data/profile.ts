@@ -18,11 +18,11 @@ export interface Profile {
   about: string
   education: { degree: string; school: string; years: string }
   /**
-   * Optional hero headshot. Leave as null for the typography-only hero.
-   * To enable: put an optimized image in /public (e.g. headshot.webp) and set
-   * { src: '/headshot.webp', alt: 'Portrait of Arpit Yadav' }.
+   * Hero headshot, shown small next to the subtitle. Set to null for a typography-only hero.
+   * `webp` is a srcset; `jpg` is the fallback. The source photo is 400×400, so it is
+   * never shown larger than ~120px.
    */
-  headshot: { src: string; alt: string } | null
+  headshot: { webp: string; jpg: string; alt: string; size: number } | null
 }
 
 export const profile: Profile = {
@@ -43,5 +43,10 @@ export const profile: Profile = {
     school: 'Lovely Professional University',
     years: '2024–2026',
   },
-  headshot: null,
+  headshot: {
+    webp: '/arpit-yadav-240.webp 240w, /arpit-yadav-400.webp 400w',
+    jpg: '/arpit-yadav-400.jpg',
+    alt: 'Arpit Yadav',
+    size: 400,
+  },
 }
